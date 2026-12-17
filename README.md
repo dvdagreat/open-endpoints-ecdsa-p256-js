@@ -18,6 +18,29 @@ npm start          # API server
 npm run client     # static server for public/
 ```
 
+## Code layout (same in both projects)
+
+```
+server.js                    wires up Express: CORS, JSON body, /api routes, errors
+src/
+  config.js                  ports, allowed origins, timestamp tolerance, rate limits
+  routes.js                  POST /api/register, GET /api/data
+  requireSignedRequest.js    the "common authorizer": headers, timestamp, signature, nonce
+  canonicalRequest.js        the exact string that gets signed
+  keyRegistry.js             registered public keys (in memory)
+  nonceStore.js              used nonces, forgotten after they expire
+  rateLimiters.js            per-IP and per-key limits
+public/
+  index.html                 demo page
+  js/main.js                 demo buttons
+  js/signedApi.js            signs and sends requests
+  js/identity.js             which key the browser uses   <- the only real v1/v2 difference
+  js/savedIdentity.js        IndexedDB storage (v1 only)
+  js/registerKey.js          creates a key pair and registers it
+  js/canonicalRequest.js     same string as the server's
+  js/config.js, base64.js, log.js
+```
+
 Open the frontend URL. Use `localhost`, not a LAN IP: Web Crypto needs a secure context, and `localhost` counts as one.
 
 The page has buttons to demo each protection: a normal call, a 15-request burst (hits the rate limit), a replay of the last request, a request edited after signing, and resetting the key.
