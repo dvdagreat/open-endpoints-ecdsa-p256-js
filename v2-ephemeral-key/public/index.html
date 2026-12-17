@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signed API POC — v2 (key per page load)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    button { margin: 0 .4rem .4rem 0; }
+    pre { background: #f4f4f4; padding: .75rem; white-space: pre-wrap; word-break: break-all; max-height: 60vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Signed API POC — v2</h1>
+  <p>A new non-extractable ECDSA P-256 key pair is generated and registered on every page load. It is held only in memory, so reloading the page means a new key and key ID.</p>
+  <p>Key ID: <code id="key-id">(loading…)</code></p>
+
+  <button id="btn-call">Call API</button>
+  <button id="btn-burst">Send 15 requests (rate limit test)</button>
+  <button id="btn-replay">Replay last request</button>
+  <button id="btn-tamper">Send tampered request</button>
+  <button id="btn-reset">New key (same as reloading)</button>
+  <button id="btn-clear">Clear log</button>
+
+  <pre id="log"></pre>
+
+  <script src="app.js"></script>
+</body>
+</html>

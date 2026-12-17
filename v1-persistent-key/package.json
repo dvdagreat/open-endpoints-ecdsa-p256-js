@@ -1,0 +1,22 @@
+{
+  "name": "v1-persistent-key",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "serve public -l 5501"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "POC: ECDSA P-256 signed requests + rate limiting (key persisted in IndexedDB)",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  },
+  "private": true
+}
